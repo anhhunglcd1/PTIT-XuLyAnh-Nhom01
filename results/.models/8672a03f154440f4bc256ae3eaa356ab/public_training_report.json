@@ -1,0 +1,139 @@
+{
+  "model_id": "8672a03f154440f4bc256ae3eaa356ab",
+  "seed": 4816,
+  "manifest_sha256": "4837f8ccefa137112085f49a581ff790eab0fa07b9e18a470a1f284d19612c83",
+  "sources": {
+    "pond": {
+      "name": "Annotated underwater fish detection dataset from pond environments",
+      "authors": "Vijayalakshmi M and Sasithradevi A",
+      "license": "CC BY 4.0",
+      "url": "https://doi.org/10.17632/7w45jx35hd.1"
+    },
+    "brackish": {
+      "name": "Brackish Underwater",
+      "authors": "Pedersen, Haurum, Gade and Moeslund",
+      "license": "CC BY 4.0",
+      "url": "https://universe.roboflow.com/brad-dwyer/brackish-underwater",
+      "mirror": "https://huggingface.co/datasets/moondream/brackish_underwater"
+    },
+    "kaggle": {
+      "name": "A Large Scale Fish Dataset",
+      "authors": "Ulucan, Karakaya and Turkan",
+      "license": "CC BY-NC 4.0",
+      "url": "https://www.kaggle.com/datasets/crowww/a-large-scale-fish-dataset",
+      "mirror": "https://huggingface.co/datasets/FriedParrot/a-large-scale-fish-dataset"
+    }
+  },
+  "image_counts": {
+    "brackish/test": 40,
+    "brackish/train": 92,
+    "brackish/valid": 25,
+    "kaggle/train": 64,
+    "pond/test": 59,
+    "pond/train": 150,
+    "pond/valid": 30
+  },
+  "model": {
+    "backend": "yolov8-onnx",
+    "algorithm": "YOLOv8n",
+    "image_size": 640,
+    "trained_at": "2026-12-28T14:50:11+00:00",
+    "image_count": 306,
+    "labeled_image_count": 286,
+    "box_count": 2947,
+    "score_threshold": 0.25,
+    "public_test": {
+      "brackish": {
+        "images": 40,
+        "annotations": 55,
+        "predictions": 41,
+        "matched_iou_05": 34,
+        "precision": 0.8292682926829268,
+        "recall": 0.6181818181818182,
+        "f1": 0.7083333333333334,
+        "mae_count": 0.4,
+        "exact_count": 0.65
+      },
+      "pond": {
+        "images": 59,
+        "annotations": 1066,
+        "predictions": 1000,
+        "matched_iou_05": 884,
+        "precision": 0.884,
+        "recall": 0.8292682926829268,
+        "f1": 0.8557599225556631,
+        "mae_count": 1.9661016949152543,
+        "exact_count": 0.2033898305084746
+      }
+    }
+  },
+  "training": {
+    "pretrained": "yolov8n.pt",
+    "epochs_requested": 20,
+    "batch": 8,
+    "device": "0",
+    "checkpoint_supplied": false
+  },
+  "validation": [
+    {
+      "score_threshold": 0.15,
+      "images": 55,
+      "annotations": 597,
+      "predictions": 642,
+      "matched_iou_05": 528,
+      "precision": 0.822429906542056,
+      "recall": 0.8844221105527639,
+      "f1": 0.8523002421307506,
+      "mae_count": 1.4,
+      "exact_count": 0.38181818181818183
+    },
+    {
+      "score_threshold": 0.25,
+      "images": 55,
+      "annotations": 597,
+      "predictions": 583,
+      "matched_iou_05": 511,
+      "precision": 0.8765008576329331,
+      "recall": 0.8559463986599665,
+      "f1": 0.8661016949152542,
+      "mae_count": 1.1272727272727272,
+      "exact_count": 0.4727272727272727
+    },
+    {
+      "score_threshold": 0.4,
+      "images": 55,
+      "annotations": 597,
+      "predictions": 494,
+      "matched_iou_05": 460,
+      "precision": 0.9311740890688259,
+      "recall": 0.7705192629815746,
+      "f1": 0.843263061411549,
+      "mae_count": 1.9454545454545455,
+      "exact_count": 0.43636363636363634
+    }
+  ],
+  "test_iou_05": {
+    "brackish": {
+      "images": 40,
+      "annotations": 55,
+      "predictions": 41,
+      "matched_iou_05": 34,
+      "precision": 0.8292682926829268,
+      "recall": 0.6181818181818182,
+      "f1": 0.7083333333333334,
+      "mae_count": 0.4,
+      "exact_count": 0.65
+    },
+    "pond": {
+      "images": 59,
+      "annotations": 1066,
+      "predictions": 1000,
+      "matched_iou_05": 884,
+      "precision": 0.884,
+      "recall": 0.8292682926829268,
+      "f1": 0.8557599225556631,
+      "mae_count": 1.9661016949152543,
+      "exact_count": 0.2033898305084746
+    }
+  }
+}

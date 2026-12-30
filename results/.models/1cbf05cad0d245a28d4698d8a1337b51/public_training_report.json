@@ -1,0 +1,199 @@
+{
+  "model_id": "1cbf05cad0d245a28d4698d8a1337b51",
+  "seed": 4816,
+  "manifest_sha256": "2b4ba96a4200d9dfcc96f4c14fe535face91e5b45bb944b54896f4a377cbc4ae",
+  "sources": {
+    "pond": {
+      "name": "Annotated underwater fish detection dataset from pond environments",
+      "authors": "Vijayalakshmi M and Sasithradevi A",
+      "license": "CC BY 4.0",
+      "url": "https://doi.org/10.17632/7w45jx35hd.1"
+    },
+    "brackish": {
+      "name": "Brackish Underwater",
+      "authors": "Pedersen, Haurum, Gade and Moeslund",
+      "license": "CC BY 4.0",
+      "url": "https://universe.roboflow.com/brad-dwyer/brackish-underwater",
+      "mirror": "https://huggingface.co/datasets/moondream/brackish_underwater"
+    },
+    "kaggle": {
+      "name": "A Large Scale Fish Dataset",
+      "authors": "Ulucan, Karakaya and Turkan",
+      "license": "CC BY-NC 4.0",
+      "url": "https://www.kaggle.com/datasets/crowww/a-large-scale-fish-dataset",
+      "mirror": "https://huggingface.co/datasets/FriedParrot/a-large-scale-fish-dataset"
+    },
+    "aquarium_video": {
+      "name": "5548179-uhd_3840_2160_25fps.mp4",
+      "origin": "Clip cục bộ dùng trong AquaCount",
+      "annotation": "Khung bao cá nhìn thấy, gán thủ công. Hai khung trong cùng clip được giữ riêng để kiểm thử.",
+      "training_frames": [
+        0,
+        23,
+        47,
+        78,
+        125
+      ],
+      "test_frames": [
+        94,
+        149
+      ]
+    }
+  },
+  "image_counts": {
+    "aquarium_video/test": 2,
+    "aquarium_video/train": 40,
+    "brackish/test": 40,
+    "brackish/train": 92,
+    "brackish/valid": 25,
+    "kaggle/train": 64,
+    "pond/test": 59,
+    "pond/train": 150,
+    "pond/valid": 30
+  },
+  "model": {
+    "backend": "yolov8-onnx",
+    "algorithm": "YOLOv8n",
+    "image_size": 640,
+    "trained_at": "2026-12-29T17:13:09+00:00",
+    "image_count": 346,
+    "labeled_image_count": 326,
+    "box_count": 3379,
+    "score_threshold": 0.25,
+    "public_test": {
+      "aquarium_video": {
+        "images": 2,
+        "annotations": 37,
+        "predictions": 33,
+        "matched_iou_05": 26,
+        "precision": 0.7878787878787878,
+        "recall": 0.7027027027027027,
+        "f1": 0.7428571428571429,
+        "mae_count": 2.0,
+        "exact_count": 0.0
+      },
+      "brackish": {
+        "images": 40,
+        "annotations": 55,
+        "predictions": 39,
+        "matched_iou_05": 27,
+        "precision": 0.6923076923076923,
+        "recall": 0.4909090909090909,
+        "f1": 0.5744680851063829,
+        "mae_count": 0.5,
+        "exact_count": 0.625
+      },
+      "pond": {
+        "images": 59,
+        "annotations": 1066,
+        "predictions": 985,
+        "matched_iou_05": 875,
+        "precision": 0.8883248730964467,
+        "recall": 0.8208255159474672,
+        "f1": 0.8532423208191127,
+        "mae_count": 2.1186440677966103,
+        "exact_count": 0.15254237288135594
+      }
+    }
+  },
+  "training": {
+    "pretrained": "best.pt",
+    "epochs_requested": 14,
+    "batch": 8,
+    "device": "0",
+    "checkpoint_supplied": false
+  },
+  "validation": [
+    {
+      "score_threshold": 0.15,
+      "images": 55,
+      "annotations": 597,
+      "predictions": 647,
+      "matched_iou_05": 536,
+      "precision": 0.8284389489953632,
+      "recall": 0.897822445561139,
+      "f1": 0.8617363344051446,
+      "mae_count": 1.309090909090909,
+      "exact_count": 0.41818181818181815
+    },
+    {
+      "score_threshold": 0.25,
+      "images": 55,
+      "annotations": 597,
+      "predictions": 578,
+      "matched_iou_05": 507,
+      "precision": 0.8771626297577855,
+      "recall": 0.8492462311557789,
+      "f1": 0.8629787234042553,
+      "mae_count": 1.0727272727272728,
+      "exact_count": 0.4727272727272727
+    },
+    {
+      "score_threshold": 0.4,
+      "images": 55,
+      "annotations": 597,
+      "predictions": 469,
+      "matched_iou_05": 441,
+      "precision": 0.9402985074626866,
+      "recall": 0.7386934673366834,
+      "f1": 0.8273921200750469,
+      "mae_count": 2.4,
+      "exact_count": 0.2909090909090909
+    }
+  ],
+  "test_iou_05": {
+    "aquarium_video": {
+      "images": 2,
+      "annotations": 37,
+      "predictions": 33,
+      "matched_iou_05": 26,
+      "precision": 0.7878787878787878,
+      "recall": 0.7027027027027027,
+      "f1": 0.7428571428571429,
+      "mae_count": 2.0,
+      "exact_count": 0.0
+    },
+    "brackish": {
+      "images": 40,
+      "annotations": 55,
+      "predictions": 39,
+      "matched_iou_05": 27,
+      "precision": 0.6923076923076923,
+      "recall": 0.4909090909090909,
+      "f1": 0.5744680851063829,
+      "mae_count": 0.5,
+      "exact_count": 0.625
+    },
+    "pond": {
+      "images": 59,
+      "annotations": 1066,
+      "predictions": 985,
+      "matched_iou_05": 875,
+      "precision": 0.8883248730964467,
+      "recall": 0.8208255159474672,
+      "f1": 0.8532423208191127,
+      "mae_count": 2.1186440677966103,
+      "exact_count": 0.15254237288135594
+    }
+  },
+  "reproduction_manifest_sha256": "fef5c8b40693a53db6a0a7ee8e0a903bbcb21fa8af542c7ed1c02c10e61621d1",
+  "video_verification": {
+    "source": "5548179-uhd_3840_2160_25fps.mp4",
+    "frames": 150,
+    "original": {
+      "mean_detected": 0.5333333333333333,
+      "peak_detected": 2,
+      "frames_with_detections": 68,
+      "counted": 1
+    },
+    "tuned": {
+      "peak_detected": 21,
+      "frames_with_detections": 150,
+      "preview_frame": 3,
+      "counted": 2,
+      "processing_fps": 1.7677173469081215,
+      "mean_detected": 16.213333333333335
+    },
+    "result_id": "video_f379fcbfe239482b8a0083420f6c678f"
+  }
+}

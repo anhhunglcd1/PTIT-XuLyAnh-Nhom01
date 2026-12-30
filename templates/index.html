@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f8f8">
+    <title>AquaCount · Đếm tôm, cá trong ao nuôi</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23087061'/%3E%3Cpath d='M5 16c4-5 9-7 15-4l6-3-2 7 2 7-6-3c-6 3-11 1-15-4Z' fill='none' stroke='white' stroke-width='1.7' stroke-linejoin='round'/%3E%3Ccircle cx='11' cy='16' r='1.1' fill='white'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/pond.css">
+    <script src="/static/app.js" defer></script>
+    <script src="/static/training.js" defer></script>
+</head>
+<body>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+        <symbol id="icon-brand" viewBox="0 0 24 24">
+            <path d="M2 12c3-5 7-8 12-6l2 1 5-3-1 6 1 2-1 2 1 6-5-3-2 1c-5 2-9-1-12-6Z"/>
+            <path d="M7 12h.01m5-2 2 2-2 2"/>
+        </symbol>
+        <symbol id="icon-film" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <path d="M7 4v16m10-16v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/>
+        </symbol>
+        <symbol id="icon-image" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <circle cx="8.5" cy="9.5" r="1.5"/>
+            <path d="m21 16-5-5-7 9"/>
+        </symbol>
+        <symbol id="icon-chart" viewBox="0 0 24 24">
+            <path d="M4 4v16h16M9 15v-4m5 4V7m5 8v-6"/>
+        </symbol>
+        <symbol id="icon-training" viewBox="0 0 24 24">
+            <path d="M4 7V4h3m10 0h3v3m0 10v3h-3M7 20H4v-3m4-1 4-8 4 8m-7-2h6"/>
+        </symbol>
+        <symbol id="icon-folder" viewBox="0 0 24 24">
+            <path d="M3 8a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>
+        </symbol>
+        <symbol id="icon-upload" viewBox="0 0 24 24">
+            <path d="M12 16V4m-5 5 5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>
+        </symbol>
+        <symbol id="icon-play" viewBox="0 0 24 24">
+            <path d="M8 5v14l12-7Z"/>
+        </symbol>
+        <symbol id="icon-stop" viewBox="0 0 24 24">
+            <rect x="6" y="6" width="12" height="12" rx="1"/>
+        </symbol>
+        <symbol id="icon-sliders" viewBox="0 0 24 24">
+            <path d="M4 7h6m4 0h6M4 12h11m4 0h1M4 17h2m4 0h10M10 5v4m9 1v4m-9 1v4"/>
+        </symbol>
+        <symbol id="icon-scan" viewBox="0 0 24 24">
+            <path d="M9 4H6a2 2 0 0 0-2 2v3m11-5h3a2 2 0 0 1 2 2v3M4 15v3a2 2 0 0 0 2 2h3m11-5v3a2 2 0 0 1-2 2h-3"/>
+            <circle cx="12" cy="12" r="2.5"/>
+        </symbol>
+        <symbol id="icon-crossing" viewBox="0 0 24 24">
+            <path d="M12 3v3m0 4v4m0 4v3M4 12h5m6 0h5m-3-3 3 3-3 3"/>
+        </symbol>
+        <symbol id="icon-chevron" viewBox="0 0 24 24">
+            <path d="m7 10 5 5 5-5"/>
+        </symbol>
+    </svg>
+
+    <header class="app-header">
+        <a class="brand" href="/" aria-label="AquaCount, trang chính">
+            <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-brand"/></svg></span>
+            <span>AquaCount</span>
+        </a>
+    </header>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <p class="sidebar-label">Không gian làm việc</p>
+            <nav class="sidebar-nav" aria-label="Không gian làm việc" data-navigation>
+                <button class="nav-item" type="button" data-view="video" aria-controls="panel-video" aria-current="page">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-film"/></svg> Xử lý video
+                </button>
+                <button class="nav-item" type="button" data-view="image" aria-controls="panel-image">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-image"/></svg> Xử lý ảnh
+                </button>
+                <button class="nav-item" type="button" data-view="training" aria-controls="panel-training">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-training"/></svg> Huấn luyện AI
+                </button>
+                <button class="nav-item" type="button" data-view="stats" aria-controls="panel-stats">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-chart"/></svg> Thống kê
+                </button>
+                <button class="nav-item" type="button" data-view="results" aria-controls="panel-results">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-folder"/></svg> Kết quả
+                </button>
+            </nav>
+            <div class="sidebar-footer">Đồ án Xử lý ảnh · PTIT</div>
+        </aside>
+
+        <main class="main-content" id="main-content">
+            <section class="view" id="panel-video" data-panel="video" aria-labelledby="video-title">
+                <div class="hero">
+                    <div class="hero-content">
+                        <h1>Đếm tôm, cá <span>trong ao nuôi</span></h1>
+                        <p>Phân đoạn chuyển động, theo dõi và đếm đối tượng qua vạch ảo trong video.</p>
+                        <div class="hero-actions">
+                            <button type="button" class="button button-primary" id="browse-video" data-pick="video">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-upload"/></svg> Chọn video
+                            </button>
+                            <span class="hero-meta">MP4 · AVI · MOV</span>
+                        </div>
+                    </div>
+                    <div class="pond-scene" aria-hidden="true">
+                        <img class="pond-water" src="/static/media/pond-day.webp" alt="" fetchpriority="high">
+                    </div>
+                </div>
+
+                <section class="workspace-section" aria-labelledby="video-title">
+                    <div class="section-heading">
+                        <h2 id="video-title">Xử lý video</h2>
+                    </div>
+                    <div class="workspace-grid">
+                        <div class="workspace-main">
+                            <section class="preview-panel" aria-labelledby="video-preview-title" data-drop="video">
+                                <div class="panel-heading">
+                                    <h3 id="video-preview-title">Xem trước</h3>
+                                    <div class="preview-actions">
+                                        <button type="button" class="button button-secondary" data-classic-mode="video" hidden>Dùng OpenCV</button>
+                                        <select id="video-method-results" aria-label="Phương pháp hiển thị kết quả" hidden>
+                                            <option value="FrameDiff">Frame Differencing</option>
+                                            <option value="MOG2">MOG2</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="stage-tabs" id="video-stages" role="group" aria-label="Các bước xử lý video" aria-describedby="video-stage-help">
+                                    <button type="button" data-video-stage="original" aria-pressed="true" aria-controls="video-preview">Gốc</button>
+                                    <button type="button" data-video-stage="gray" aria-pressed="false" aria-controls="video-preview">Ảnh xám</button>
+                                    <button type="button" data-video-stage="clahe" aria-pressed="false" aria-controls="video-preview">CLAHE</button>
+                                    <button type="button" data-video-stage="filtered" aria-pressed="false" aria-controls="video-preview">Gaussian Blur</button>
+                                    <button type="button" data-video-stage="mask" aria-pressed="false" aria-controls="video-preview">Mask chuyển động</button>
+                                    <button type="button" data-video-stage="erosion" aria-pressed="false" aria-controls="video-preview" title="Co vùng tiền cảnh">Erosion</button>
+                                    <button type="button" data-video-stage="dilation" aria-pressed="false" aria-controls="video-preview" title="Giãn vùng tiền cảnh">Dilation</button>
+                                    <button type="button" data-video-stage="opened" aria-pressed="false" aria-controls="video-preview">Opening</button>
+                                    <button type="button" data-video-stage="cleaned" aria-pressed="false" aria-controls="video-preview">Closing</button>
+                                    <button type="button" data-video-stage="annotated" aria-pressed="false" aria-controls="video-preview">Kết quả</button>
+                                </div>
+                                <p class="stage-help" id="video-stage-help"></p>
+                                <div class="preview-surface" id="video-preview">
+                                    <div class="preview-placeholder" id="video-placeholder">
+                                        <span class="placeholder-mark"><svg class="icon" aria-hidden="true"><use href="#icon-film"/></svg></span>
+                                        <p>Chưa có video</p>
+                                        <span>Kéo thả tệp hoặc <button class="text-button" type="button" data-pick="video">chọn từ máy</button></span>
+                                    </div>
+                                    <div class="preview-media" id="video-media" hidden></div>
+                                    <div class="preview-line" id="video-line" hidden aria-hidden="true"></div>
+                                </div>
+                                <div class="preview-playback" id="video-playback" role="group" aria-label="Điều khiển xem video" hidden>
+                                    <button class="button button-secondary" id="video-play" type="button" aria-controls="video-preview"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg> Phát</button>
+                                    <input id="video-scrub" type="range" min="0" max="0" step="1" value="0" aria-label="Khung hình" aria-controls="video-preview">
+                                    <span id="video-frame-number"></span>
+                                </div>
+                                <p class="stage-help" id="video-playback-status" role="status" hidden></p>
+                                <div class="preview-toolbar">
+                                    <span class="source-name" id="video-file-name">Chưa chọn tệp</span>
+                                    <span class="source-metadata" id="video-metadata"></span>
+                                    <button class="text-button" type="button" data-pick="video">Đổi tệp</button>
+                                </div>
+                            </section>
+
+                            <div class="metrics-grid">
+                                <div class="metric-card">
+                                    <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#icon-scan"/></svg> Vùng phát hiện</div>
+                                    <output id="video-detections" aria-label="Số vùng phát hiện ở khung hình hiện tại" aria-live="off">—</output>
+                                    <span>Ở khung hình hiện tại</span>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#icon-crossing"/></svg> ID qua vạch</div>
+                                    <output id="video-crossings" aria-label="Số ID đã qua vạch" aria-live="off">—</output>
+                                    <span>Mỗi ID được tính tối đa một lần</span>
+                                </div>
+                            </div>
+
+                            <div class="status-panel">
+                                <p id="video-status" role="status">Chọn video để bắt đầu.</p>
+                                <progress class="progress-track" id="video-progress" value="0" max="100" aria-label="Tiến độ xử lý video"></progress>
+                            </div>
+                        </div>
+
+                        <form class="settings-panel" id="video-form" enctype="multipart/form-data" aria-labelledby="video-settings-title">
+                            <div class="panel-heading">
+                                <h3 id="video-settings-title">Thiết lập</h3>
+                                <svg class="icon" aria-hidden="true"><use href="#icon-sliders"/></svg>
+                            </div>
+                            <input id="video-file" name="file" type="file" accept=".mp4,.avi,.mov" hidden>
+                            <label class="field">
+                                <span>Phương pháp xử lý</span>
+                                <select name="method" data-ai-method>
+                                    <optgroup label="OpenCV">
+                                        <option value="both" selected>So sánh Frame Differencing và MOG2</option>
+                                        <option value="frame-diff">Frame Differencing</option>
+                                        <option value="mog2">MOG2</option>
+                                    </optgroup>
+                                    <optgroup label="AI">
+                                        <option value="yolo" disabled>YOLOv8n</option>
+                                        <option value="ai" disabled>HOG + SVM</option>
+                                    </optgroup>
+                                </select>
+                            </label>
+                            <label class="field" id="video-model-field" hidden>
+                                <span>Mô hình AI cho video</span>
+                                <select name="model_id" id="video-model-id" disabled></select>
+                            </label>
+                            <div class="field-grid" data-ai-thresholds>
+                                <label class="field"><span>Ngưỡng Frame Diff</span><input name="diff_threshold" type="number" min="0" max="255" value="25" required></label>
+                                <label class="field"><span>Ngưỡng MOG2</span><input name="mog_threshold" type="number" min="0.01" step="any" value="16" required></label>
+                            </div>
+                            <label class="field range-field">
+                                <span class="range-label"><span>Vị trí vạch đếm</span><output id="video-line-value" for="video-line-input">50%</output></span>
+                                <input id="video-line-input" name="line_percent" type="range" min="1" max="99" value="50" aria-valuetext="50%">
+                            </label>
+                            <label class="checkbox-field clahe-option" data-ai-classic><input name="use_clahe" type="checkbox" value="true"> Tăng tương phản với CLAHE</label>
+                            <details class="advanced-settings">
+                                <summary>Tham số nâng cao <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></summary>
+                                <div class="field-grid" data-ai-classic>
+                                    <label class="field"><span>Kernel Gaussian</span><input name="blur_size" type="number" min="1" max="99" step="2" value="5" required></label>
+                                    <label class="field"><span>Kernel hình thái</span><input name="morph_size" type="number" min="1" max="99" step="2" value="5" required></label>
+                                    <label class="field"><span>Diện tích tối thiểu (px²)</span><input name="min_area" type="number" min="1" value="100" required></label>
+                                    <label class="field"><span>Diện tích tối đa (px²)</span><input name="max_area" type="number" min="0" value="0" title="0 để bỏ giới hạn tối đa" required></label>
+                                </div>
+                                <div class="field-grid">
+                                    <label class="field"><span>Khoảng ghép tâm (px)</span><input name="max_distance" type="number" min="0.01" step="any" value="50" required></label>
+                                    <label class="field"><span>Số frame mất dấu</span><input name="max_lost" type="number" min="0" value="10" required></label>
+                                    <label class="field" data-ai-classic><span>Khởi tạo nền (giây)</span><input name="warmup_seconds" type="number" min="0" step="any" value="1" required></label>
+                                    <label class="field"><span>Frame xem trước</span><input name="preview_frame" type="number" min="0" placeholder="Tự động"></label>
+                                </div>
+                            </details>
+                            <div class="form-actions">
+                                <button class="button button-primary" type="submit" id="video-run" disabled><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg> Bắt đầu</button>
+                                <button class="button button-secondary" type="button" id="video-stop" disabled><svg class="icon" aria-hidden="true"><use href="#icon-stop"/></svg> Dừng</button>
+                            </div>
+                        </form>
+                    </div>
+                    <section class="inline-results" id="video-inline-results" aria-label="Kết quả video" hidden></section>
+                </section>
+            </section>
+
+            <section class="view" id="panel-image" data-panel="image" aria-labelledby="image-title" hidden>
+                <div class="section-heading">
+                    <div><h1 id="image-title">Xử lý ảnh</h1><p>Phân đoạn đối tượng trên ảnh tĩnh, lọc vùng theo diện tích rồi đếm.</p></div>
+                    <button class="button button-primary" id="browse-image" type="button" data-pick="image"><svg class="icon" aria-hidden="true"><use href="#icon-upload"/></svg> Chọn ảnh</button>
+                </div>
+                <div class="workspace-grid">
+                    <div class="workspace-main">
+                        <section class="preview-panel" aria-labelledby="image-preview-title" data-drop="image">
+                            <div class="panel-heading">
+                                <h2 id="image-preview-title">Xem trước</h2>
+                                <div class="preview-actions">
+                                    <button type="button" class="button button-secondary" data-classic-mode="image" hidden>Dùng OpenCV</button>
+                                </div>
+                            </div>
+                            <div class="stage-tabs" id="image-stages" role="group" aria-label="Các bước xử lý ảnh" aria-describedby="image-stage-help">
+                                <button type="button" data-image-stage="original" aria-pressed="true" aria-controls="image-preview">Gốc</button>
+                                <button type="button" data-image-stage="gray" aria-pressed="false" aria-controls="image-preview">Ảnh xám</button>
+                                <button type="button" data-image-stage="clahe" aria-pressed="false" aria-controls="image-preview">CLAHE</button>
+                                <button type="button" data-image-stage="filtered" aria-pressed="false" aria-controls="image-preview">Gaussian Blur</button>
+                                <button type="button" data-image-stage="mask" aria-pressed="false" aria-controls="image-preview">Nhị phân</button>
+                                <button type="button" data-image-stage="erosion" aria-pressed="false" aria-controls="image-preview" title="Co vùng tiền cảnh">Erosion</button>
+                                <button type="button" data-image-stage="dilation" aria-pressed="false" aria-controls="image-preview" title="Giãn vùng tiền cảnh">Dilation</button>
+                                <button type="button" data-image-stage="opened" aria-pressed="false" aria-controls="image-preview">Opening</button>
+                                <button type="button" data-image-stage="cleaned" aria-pressed="false" aria-controls="image-preview">Closing</button>
+                                <button type="button" data-image-stage="annotated" aria-pressed="false" aria-controls="image-preview">Kết quả</button>
+                            </div>
+                            <p class="stage-help" id="image-stage-help"></p>
+                            <div class="preview-surface" id="image-preview">
+                                <div class="preview-placeholder" id="image-placeholder">
+                                    <span class="placeholder-mark"><svg class="icon" aria-hidden="true"><use href="#icon-image"/></svg></span>
+                                    <p>Chưa có ảnh</p>
+                                    <span>Kéo thả ảnh JPG, JPEG, PNG hoặc <button class="text-button" type="button" data-pick="image">chọn từ máy</button></span>
+                                </div>
+                                <div class="preview-media" id="image-media" hidden></div>
+                            </div>
+                            <div class="preview-toolbar">
+                                <span class="source-name" id="image-file-name">Chưa chọn tệp</span>
+                                <span class="source-metadata" id="image-metadata"></span>
+                                <button class="text-button" type="button" data-pick="image">Đổi tệp</button>
+                            </div>
+                        </section>
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#icon-scan"/></svg> Vùng phát hiện</div>
+                                <output id="image-detections" aria-label="Số vùng phát hiện trên ảnh">—</output>
+                            </div>
+                        </div>
+                        <div class="status-panel">
+                            <p id="image-status" role="status">Chọn ảnh để bắt đầu.</p>
+                        </div>
+                    </div>
+
+                    <form class="settings-panel" id="image-form" enctype="multipart/form-data" aria-labelledby="image-settings-title">
+                        <div class="panel-heading">
+                            <h2 id="image-settings-title">Thiết lập</h2>
+                            <svg class="icon" aria-hidden="true"><use href="#icon-sliders"/></svg>
+                        </div>
+                        <input id="image-file" name="file" type="file" accept=".jpg,.jpeg,.png" hidden>
+                        <label class="field">
+                            <span>Phương pháp xử lý</span>
+                            <select name="method" data-ai-method>
+                                <optgroup label="OpenCV">
+                                    <option value="otsu" selected>Otsu</option>
+                                    <option value="adaptive">Adaptive Threshold</option>
+                                </optgroup>
+                                <optgroup label="AI">
+                                    <option value="yolo" disabled>YOLOv8n</option>
+                                    <option value="ai" disabled>HOG + SVM</option>
+                                </optgroup>
+                            </select>
+                        </label>
+                        <label class="field" data-ai-classic>
+                            <span>Độ sáng của đối tượng</span>
+                            <select name="foreground">
+                                <option value="dark" selected>Tối hơn nền</option>
+                                <option value="light">Sáng hơn nền</option>
+                            </select>
+                        </label>
+                        <label class="checkbox-field clahe-option" data-ai-classic><input name="use_clahe" type="checkbox" value="true"> Tăng tương phản với CLAHE</label>
+                        <details class="advanced-settings" data-ai-classic>
+                            <summary>Tham số nâng cao <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></summary>
+                            <div class="field-grid">
+                                <label class="field"><span>Kernel Gaussian</span><input name="blur_size" type="number" min="1" max="99" step="2" value="5" required></label>
+                                <label class="field"><span>Kernel hình thái</span><input name="morph_size" type="number" min="1" max="99" step="2" value="5" required></label>
+                                <label class="field"><span>Diện tích tối thiểu (px²)</span><input name="min_area" type="number" min="1" value="100" required></label>
+                                <label class="field"><span>Diện tích tối đa (px²)</span><input name="max_area" type="number" min="0" value="0" title="0 để bỏ giới hạn tối đa" required></label>
+                            </div>
+                        </details>
+                        <div class="form-actions">
+                            <button class="button button-primary" type="submit" id="image-run" disabled><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg> Bắt đầu</button>
+                        </div>
+                    </form>
+                </div>
+                <section class="inline-results" id="image-inline-results" aria-label="Kết quả ảnh" hidden></section>
+            </section>
+
+            <section class="view" id="panel-training" data-panel="training" aria-labelledby="training-title" hidden>
+                <div class="section-heading">
+                    <div>
+                        <h1 id="training-title">Huấn luyện AI</h1>
+                        <p>Thêm ảnh hoặc video rồi vẽ khung quanh từng tôm, cá.</p>
+                    </div>
+                    <div class="training-import-actions">
+                        <button type="button" class="button button-primary" id="training-open-files">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-upload"/></svg> Thêm ảnh
+                        </button>
+                        <button type="button" class="button button-secondary" id="training-open-video">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-film"/></svg> Thêm video
+                        </button>
+                    </div>
+                </div>
+
+                <div class="workspace-grid">
+                    <section class="preview-panel training-panel" aria-labelledby="training-editor-title">
+                        <div class="panel-heading"><h2 id="training-editor-title">Gán nhãn</h2></div>
+                        <div class="training-actions">
+                            <div class="training-action-buttons">
+                                <button type="submit" class="button button-primary" id="training-submit" form="training-form" aria-describedby="training-summary" disabled>Gửi huấn luyện</button>
+                                <button type="button" class="button button-secondary" id="training-stop" disabled hidden>Dừng</button>
+                            </div>
+                            <p class="training-hint" id="training-summary" role="status">Cần ít nhất 3 ảnh có nhãn và tổng cộng 5 khung bao.</p>
+                            <p class="training-hint" id="training-status" role="status"></p>
+                            <progress class="progress-track" id="training-progress" value="0" max="100" aria-label="Tiến độ huấn luyện" hidden></progress>
+                        </div>
+                        <div class="training-placeholder empty-state">
+                            <span class="placeholder-mark"><svg class="icon" aria-hidden="true"><use href="#icon-image"/></svg></span>
+                            <p>Thêm ảnh hoặc video để chọn khung hình gán nhãn.</p>
+                        </div>
+                        <div class="training-editor" id="training-editor" hidden>
+                            <div class="training-image-bar">
+                                <h3 id="training-selected"></h3>
+                                <button type="button" class="button button-secondary" id="training-remove-image">Bỏ ảnh</button>
+                            </div>
+                            <p class="training-hint" id="training-canvas-help">Kéo để vẽ một khung cho mỗi đối tượng nhìn thấy.</p>
+                            <div class="training-canvas-wrap">
+                                <canvas id="training-canvas" aria-label="Ảnh gán nhãn" aria-describedby="training-canvas-help">Dùng mục nhập tọa độ để thêm khung.</canvas>
+                            </div>
+                            <label class="checkbox-field">
+                                <input type="checkbox" id="training-background">
+                                Ảnh nền, không có tôm hoặc cá
+                            </label>
+                            <div class="training-boxes" id="training-boxes" aria-label="Các khung đã gán"></div>
+                            <details class="training-coordinate-entry">
+                                <summary>Nhập tọa độ bằng bàn phím</summary>
+                                <form id="training-box-form">
+                                    <div class="field-grid">
+                                        <label class="field"><span>X (px)</span><input type="number" name="x" min="0" step="1" required></label>
+                                        <label class="field"><span>Y (px)</span><input type="number" name="y" min="0" step="1" required></label>
+                                        <label class="field"><span>Rộng (px)</span><input type="number" name="width" min="1" step="1" required></label>
+                                        <label class="field"><span>Cao (px)</span><input type="number" name="height" min="1" step="1" required></label>
+                                    </div>
+                                    <button type="submit" class="button button-secondary">Thêm khung</button>
+                                </form>
+                            </details>
+                        </div>
+                    </section>
+
+                    <div class="workspace-main training-side">
+                        <form class="settings-panel training-form" id="training-form" aria-labelledby="training-set-title" enctype="multipart/form-data">
+                            <div class="panel-heading"><h2 id="training-set-title">Ảnh huấn luyện</h2></div>
+                            <input type="file" id="training-files" name="images" accept=".jpg,.jpeg,.png" multiple hidden>
+                            <input type="file" id="training-video-file" accept=".mp4,.avi,.mov" hidden>
+                            <div class="training-list" id="training-list" aria-label="Danh sách ảnh huấn luyện"></div>
+                        </form>
+
+                        <section class="settings-panel training-model-panel" aria-labelledby="training-model-title">
+                            <div class="panel-heading"><h2 id="training-model-title">Mô hình đang dùng</h2></div>
+                            <div class="training-model" id="training-model" aria-live="polite">Chưa có mô hình AI.</div>
+                            <div class="form-actions">
+                                <button type="button" class="button button-secondary" id="training-use-image" disabled>Dùng cho ảnh</button>
+                                <button type="button" class="button button-secondary" id="training-use-video" disabled>Dùng cho video</button>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+
+            <section class="view" id="panel-stats" data-panel="stats" aria-labelledby="stats-title" hidden>
+                <div class="section-heading stats-heading">
+                    <div><h1 id="stats-title">Thống kê</h1><p>Xem kết quả ảnh, video và đối chiếu với số đếm tay.</p></div>
+                    <label class="field stats-run-field">
+                        <span>Lượt xử lý</span>
+                        <select id="eval-job" name="job" form="eval-form" required disabled><option value="">Chưa có lượt xử lý</option></select>
+                    </label>
+                </div>
+                <div class="stats-content" id="stats-content">
+                    <div class="empty-state">
+                        <svg class="icon" aria-hidden="true"><use href="#icon-chart"/></svg>
+                        <p>Xử lý ảnh hoặc video để xem số liệu tại đây.</p>
+                    </div>
+                </div>
+                <form class="settings-panel evaluation-panel" id="eval-form" enctype="multipart/form-data" aria-labelledby="eval-title" hidden>
+                    <div class="panel-heading"><h2 id="eval-title">Đánh giá thủ công</h2></div>
+                    <p id="eval-video-guide" hidden>Tải mẫu CSV và điền số đếm vào cột <code>Manual</code>.</p>
+                    <div class="evaluation-downloads" id="eval-downloads"></div>
+                    <label class="field" id="eval-video-field" hidden>
+                        <span>CSV đếm thủ công</span>
+                        <input id="eval-file" name="file" type="file" accept=".csv,text/csv" required disabled>
+                    </label>
+                    <label class="field" id="eval-image-field" hidden>
+                        <span>Số tôm, cá đếm tay trong ảnh</span>
+                        <input id="eval-manual-count" type="number" inputmode="numeric" min="0" step="1" required disabled>
+                    </label>
+                    <div class="form-actions"><button class="button button-primary" type="submit" id="eval-run" disabled>Tính chỉ số</button></div>
+                    <p id="eval-status" role="status"></p>
+                </form>
+            </section>
+
+            <section class="view" id="panel-results" data-panel="results" aria-labelledby="results-title" hidden>
+                <div class="section-heading">
+                    <div><h1 id="results-title">Kết quả</h1><p>Xem lại ảnh, video và số đếm của các lượt xử lý.</p></div>
+                </div>
+                <div class="results-grid" id="result-content">
+                    <div class="empty-state">
+                        <svg class="icon" aria-hidden="true"><use href="#icon-folder"/></svg>
+                        <p>Chưa có lượt xử lý.</p>
+                        <button type="button" class="button button-secondary" data-view="video">Mở xử lý video</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

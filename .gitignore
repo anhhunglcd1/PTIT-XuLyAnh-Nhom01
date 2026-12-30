@@ -1,0 +1,23 @@
+# Môi trường Python và tệp sinh ra khi chạy
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+/.pytest_cache/
+/.coverage
+
+# Thiết lập máy cá nhân
+/.idea/
+/.vscode/
+.env
+.env.*
+!.env.example
+
+# Dữ liệu huấn luyện và kết quả xử lý cục bộ
+/data/public_training/
+/results/**
+!/results/.models/
+!/results/.models/*/
+!/results/.models/1cbf05cad0d245a28d4698d8a1337b51/public_training_report.json
+!/results/.models/30227c058ddd457e9206932da71cd0d4/public_training_report.json
+!/results/.models/8672a03f154440f4bc256ae3eaa356ab/public_training_report.json
